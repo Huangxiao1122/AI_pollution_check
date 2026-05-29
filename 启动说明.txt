@@ -1,0 +1,21 @@
+双击“AI篡改检测.exe”即可启动软件。
+
+启动器会自动完成这些事情：
+1. 启动后端服务。
+2. 打开浏览器进入 http://127.0.0.1:3000/。
+3. 如果 Node 依赖缺失，会自动执行 npm install。
+4. 如果 Python 检测依赖缺失，可以在启动器中点击“安装 Python 依赖”。
+5. Python 依赖会优先安装到项目内 .venv，不再默认污染系统 Python。
+
+注意：
+- “AI篡改检测.exe”自带 .NET 运行时，不需要对方额外安装 .NET。
+- 仍然需要 Node.js 来运行后端服务。
+- 第一次创建 .venv 时仍需要电脑能找到 python 命令；创建成功后依赖会留在项目文件夹内。
+- 项目文件夹不要只复制 exe；它需要同目录下的 src、public、python、storage、package.json 等文件。
+- 如果页面能打开但检测失败，多半是 Python 依赖未安装，请点击启动器里的“安装 Python 依赖”。
+- 当前检测超时时间是 5 分钟，可在 .env 中修改 DETECTOR_TIMEOUT_MS。
+
+提高可移植性的建议：
+- 把 .venv、node_modules、.hf_cache 一起放在项目文件夹内再压缩发送。
+- 不要把项目路径放在太深或含特殊权限的位置。
+- 如果换电脑后路径变化，一般不影响 .venv 和 node_modules；但如果 Python 二进制不可用，请在新电脑重新点击“安装 Python 依赖”。
